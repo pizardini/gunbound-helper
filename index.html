@@ -14,12 +14,12 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 
 /* Calibração de distância do cliente GIS em Full HD. */
 .distance-modes select{width:100%}.distance-extra{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.distance-extra label{margin:0;font-size:13px}.distance-extra input[type=number]{width:112px}.distance-readout{padding:10px 12px;background:#11181d;border:1px solid var(--border);border-radius:7px;margin:10px 0 0;font-size:13px;line-height:1.5}.distance-readout strong{color:var(--accent);font-variant-numeric:tabular-nums}.sd-table-wrap{overflow-x:auto}#guide-ruler .ruler-track{border-bottom:3px solid var(--border);background:repeating-linear-gradient(to right,#51616c 0 1px,transparent 1px 25%),linear-gradient(to right,#26382b 0 var(--sd-end),#303b47 var(--sd-end) 100%)}#guide-ruler .ruler-track:after{content:"";position:absolute;left:var(--sd-end);top:0;bottom:0;border-left:2px solid var(--accent);pointer-events:none}#guide-ruler .ruler-values{font-variant-numeric:tabular-nums}.guide .distance-modes{max-width:360px}.distance-formula{margin-top:7px}
-</style>
+.layout>*{min-width:0}.bar{height:18px;position:relative}.bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),#101419 calc(25% - 2px) 25%)}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.lookup{overflow:auto;max-height:440px}.lookup th{position:sticky;top:0;background:var(--panel)}.lookup th:first-child{left:0;z-index:2}.lookup td:first-child{position:sticky;left:0;background:var(--panel)}.lookup button{padding:5px;font-size:13px}.lookup td{padding:3px}.lookup :is(td,th):nth-child(9){color:var(--accent)}#method{width:100%}#chart{white-space:pre-line;line-height:1.7;font-variant-numeric:tabular-nums}.distance-extra input{max-width:110px}</style>
 </head>
 <body>
 <main>
 <header><div><h1>GunBound Helper</h1><small>Calculadora rápida · World Champion</small></div><button id="reset" type="button">Limpar</button></header>
-<div class="app-shell"><aside class="sidebar"><div class="nav-heading"><span>Guia de partida</span><button id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button></div><nav id="menu" aria-label="Seções do guia"><a href="#calculadora" data-tab="calculadora" aria-current="page"><span class="nav-icon" aria-hidden="true">◉</span>Calculadora</a><a href="#distancia" data-tab="distancia"><span class="nav-icon" aria-hidden="true">↔</span>Medindo a distância</a><a href="#formula" data-tab="formula"><span class="nav-icon" aria-hidden="true">∠</span>Fórmula de 2,4 barras</a><a href="#vento" data-tab="vento"><span class="nav-icon" aria-hidden="true">➜</span>Dominando o vento</a><a href="#delay" data-tab="delay"><span class="nav-icon" aria-hidden="true">◷</span>Controle de delay</a><a href="#fenomenos" data-tab="fenomenos"><span class="nav-icon" aria-hidden="true">ϟ</span>Fenômenos climáticos</a><a href="#vantagens" data-tab="vantagens"><span class="nav-icon" aria-hidden="true">⇄</span>Vantagens dos mobiles</a><a href="#estrategias" data-tab="estrategias"><span class="nav-icon" aria-hidden="true">◎</span>Estratégias competitivas</a><a href="#estudo" data-tab="estudo"><span class="nav-icon" aria-hidden="true">↗</span>Onde estudar mais</a></nav></aside><div class="workspace"><div id="calculadora" class="tab-panel">
+<div class="app-shell"><aside class="sidebar"><div class="nav-heading"><span>Guia de partida</span><button id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu ☰</button></div><nav id="menu" aria-label="Seções do guia"><a href="#calculadora" data-tab="calculadora" aria-current="page"><span class="nav-icon" aria-hidden="true">◉</span>Calculadora</a><a href="#forcas" data-tab="forcas"><span class="nav-icon">▦</span>Tabela de forças</a><a href="#distancia" data-tab="distancia"><span class="nav-icon" aria-hidden="true">↔</span>Medindo a distância</a><a href="#formula" data-tab="formula"><span class="nav-icon" aria-hidden="true">∠</span>Fórmula de 2,4 barras</a><a href="#vento" data-tab="vento"><span class="nav-icon" aria-hidden="true">➜</span>Dominando o vento</a><a href="#delay" data-tab="delay"><span class="nav-icon" aria-hidden="true">◷</span>Controle de delay</a><a href="#fenomenos" data-tab="fenomenos"><span class="nav-icon" aria-hidden="true">ϟ</span>Fenômenos climáticos</a><a href="#vantagens" data-tab="vantagens"><span class="nav-icon" aria-hidden="true">⇄</span>Vantagens dos mobiles</a><a href="#estrategias" data-tab="estrategias"><span class="nav-icon" aria-hidden="true">◎</span>Estratégias competitivas</a><a href="#estudo" data-tab="estudo"><span class="nav-icon" aria-hidden="true">↗</span>Onde estudar mais</a></nav></aside><div class="workspace"><div id="calculadora" class="tab-panel">
 <div class="layout">
 <section class="panel" aria-labelledby="calc-title">
 <h2 id="calc-title">Calculadora de tiro</h2>
@@ -32,8 +32,10 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 <div class="distance-extra"><label for="pixels">Ou distância em pixels:</label><input id="pixels" type="number" min="0" max="1920" step="any" value="960"><span class="muted">px</span></div>
 <div class="distance-readout" aria-live="polite"><strong id="sd-result">0,667 SD</strong> <span id="sd-details">· 66,67% de 1 SD · 20 partes</span></div>
 </div>
-<div class="field"><label for="aim">Ângulo de treino</label><select id="aim"><option value="auto">Automático · 40° a 70°</option><option value="manual">Manual · digitar ângulo</option><option value="40">40°</option><option value="45">45°</option><option value="50">50°</option><option value="55">55°</option><option value="60">60°</option><option value="65">65°</option><option value="70">70°</option><option value="75">75°</option><option value="80">80°</option></select> <a href="#distancia">Como medir 1 SD</a><div class="distance-extra"><label for="manual-angle">Ou digite o ângulo exato:</label><input id="manual-angle" type="number" min="1" max="89" step="1" inputmode="numeric" placeholder="Ex.: 52" aria-describedby="angle-hint"><span class="muted">°</span></div><p id="angle-hint" class="mini muted distance-formula">Digite de 1° a 89° para estimar a força mantendo o ângulo fixo (referência sem vento). Com vento, o modo automático usa a correção clássica apenas para Armor e Turtle.</p></div>
-<div class="field"><label>Sentido do disparo</label><div class="side" id="side"><button data-face="-1" aria-pressed="false">← Esquerda</button><button data-face="1" aria-pressed="true" class="active">Direita →</button></div></div>
+<div class="distance-extra"><label for="sd-input">Distância em SD</label><input id="sd-input" type="number" min="0" max="2" step="any"><small>Até 2 SD, incluindo a rolagem da câmera</small></div>
+<div class="field" style="margin-top:16px"><label for="method">Método de treino</label><select id="method"><option value="fixed">Ângulo fixo ou automático</option><option value="classic">Potência fixa · 2,4 barras</option><option value="ban">Banpao · 3 barras</option><option value="bjsl">BJSL · base 70°</option></select><p id="method-info" class="muted mini distance-formula"></p></div>
+<div class="field" id="aim-box"><label for="aim">Ângulo de treino</label><select id="aim"><option value="auto">Automático · até 70°</option><option value="manual">Manual · digitar ângulo</option><option value="40">40°</option><option value="45">45°</option><option value="50">50°</option><option value="55">55°</option><option value="60">60°</option><option value="65">65°</option><option value="70">70°</option><option value="75">75°</option><option value="80">80°</option></select> <a href="#distancia">Como medir 1 SD</a><div class="distance-extra"><label for="manual-angle">Ou digite o ângulo exato:</label><input id="manual-angle" type="number" min="1" max="89" step="1" inputmode="numeric" placeholder="Ex.: 52" aria-describedby="angle-hint"><span class="muted">°</span></div><p id="angle-hint" class="mini muted distance-formula">Digite de 1° a 89° para estimar a força mantendo o ângulo fixo (referência sem vento). O vento não altera a força neste método.</p></div>
+<div class="distance-extra field"><label for="height-delta">Desnível experimental (px)</label><input type="number" id="height-delta" value="0" step="any"><small>Positivo se o alvo estiver acima. Apenas para ângulo fixo ou automático em Full HD.</small></div><div class="field"><label>Sentido do disparo</label><div class="side" id="side"><button data-face="-1" aria-pressed="false">← Esquerda</button><button data-face="1" aria-pressed="true" class="active">Direita →</button></div></div>
 <div class="field">
 <label>Vento (sentido da seta do jogo)</label>
 <div class="wind-layout">
@@ -45,9 +47,9 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 <div><label for="wind">Intensidade</label><div class="row"><button id="minus" aria-label="Diminuir vento">−</button><input id="wind" type="number" min="0" max="30" step="1" value="0"><button id="plus" aria-label="Aumentar vento">+</button></div><input id="windrange" type="range" min="0" max="30" value="0" aria-label="Ajustar vento"></div>
 </div>
 </div>
-<div class="result" aria-live="polite"><div><span>Ângulo estimado</span><strong id="angle">75°</strong><small id="correction">Base 75° · vento 0°</small></div><div><span>Força estimada</span><strong id="power">2,40</strong><div class="bar"><span id="powerbar" style="width:60%"></span></div><div class="power-note">de 4 barras</div></div></div>
+<div id="factor-box" class="distance-extra field"><label for="factor">Fator BJSL com sinal (° por ponto)</label><input id="factor" type="number" step="any" placeholder="± fator"><small>Use a tabela do mobile e da direção escolhida. Positivo aumenta o ângulo.</small></div><div class="distance-readout" id="chart"></div><a href="#forcas">Consultar tabela de forças →</a><div class="result" aria-live="polite"><div><span>Ângulo estimado</span><strong id="angle">75°</strong><small id="correction">Base 75° · vento 0°</small></div><div><span>Força estimada</span><strong id="power">2,40</strong><div class="bar"><span id="powerbar" style="width:60%"></span></div><div class="ticks"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b></div><div id="slice" class="power-note"></div></div></div>
 <p class="notice" id="notice"></p>
-<details class="reference"><summary>Método alternativo · 2,4 para Armor e Turtle</summary><table><thead><tr><th>Distância</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>⅙ SD</td><td>85°</td><td>2,4</td></tr><tr><td>⅓ SD</td><td>80°</td><td>2,4</td></tr><tr><td>½ SD</td><td>75°</td><td>2,4</td></tr><tr><td>⅔ SD</td><td>70°</td><td>2,4</td></tr><tr><td>⅚ SD</td><td>65°</td><td>2,4</td></tr><tr><td>1 SD</td><td>60°</td><td>2,5</td></tr></tbody></table></details>
+<details class="reference"><summary>Método alternativo · 2,4 para Armor e Turtle</summary><table><thead><tr><th>Distância</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>⅙ SD</td><td>85°</td><td>2,4</td></tr><tr><td>⅓ SD</td><td>80°</td><td>2,4</td></tr><tr><td>½ SD</td><td>75°</td><td>2,4</td></tr><tr><td>⅔ SD</td><td>70°</td><td>2,4</td></tr><tr><td>⅚ SD</td><td>65°</td><td>2,4</td></tr><tr><td>1 SD</td><td>60°</td><td>2,4</td></tr></tbody></table></details>
 </section>
 <section class="panel">
 <h2>Delay dos mobiles</h2>
@@ -58,6 +60,7 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 
 </div>
 </div>
+<section id="forcas" class="panel tab-panel guide" hidden><h2>Força por ângulo e distância</h2><label for="lookup-mobile">Mobile</label><select id="lookup-mobile"></select><p>Vento zero e terreno plano. Cada coluna vale ⅛ SD. A coluna 4 equivale a meia SD, a 8 a uma SD e a 16 a duas. Clique na força para abrir o tiro na calculadora com vento e altura zerados.</p><div class="lookup"><table id="matrix"></table></div><p>— indica mais de quatro barras. Valores calculados pelo modelo do Helper. <a href="https://caverna-gb.erotides.dev/calculadora">Consultar tabelas da Caverna GB</a></p></section>
 <section id="distancia" class="panel tab-panel guide" hidden aria-labelledby="distancia-title">
 <h2 id="distancia-title">Medindo a distância</h2>
 <p>A unidade <strong>Screen Distance (SD)</strong> corresponde à largura de uma tela clássica 4:3. Meça a distância horizontal entre seu mobile e o centro do alvo, sem considerar a largura total do mapa.</p>
@@ -72,18 +75,18 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 <h3>Calibração no Meta Mine</h3><p>Nos prints em Full HD, a distância entre os mesmos alvos foi de aproximadamente 976 px no Wide e 1302 px no Clássico (razão ≈ 1,334). Tomando a tela clássica como 1 SD, concluímos que 1 SD ocupa 75% da tela Wide e 100% da tela Clássica.</p><p class="muted">Essa comparação valida a escala relativa de exibição, não os coeficientes físicos dos mobiles. A conversão em pixels acima considera 1920 × 1080.</p><a class="action-link" href="#calculadora">Abrir calculadora →</a>
 </section>
 <section id="formula" class="panel tab-panel guide" hidden aria-labelledby="formula-title">
-<h2 id="formula-title">Fórmula profissional de 2,4 barras</h2><p>A calculadora usa um modelo diferente em vento zero. Ela estima a força pela expressão k × √(SD / sen(2θ)), com θ em graus e k ajustado por mobile à <a href="https://caverna-gb.erotides.dev/calculadora">tabela da Caverna GB</a>. O modo automático limita o ângulo a 70° para evitar arcos muito altos. Se você já tem um ângulo no jogo, digite-o diretamente no campo de ângulo exato (por exemplo, 52°). O modo manual calcula a força de referência para esse ângulo, sem compensar o vento.</p><h3>Alternativa de força fixa</h3><p>Método clássico de força quase fixa para Armor e Turtle: divida 1 SD clássica em 30 partes, calcule o ângulo e corrija o vento mantendo a força próxima de 2,4 barras.</p><div class="equation">Ângulo = 90 − (distância em partes)</div><div class="equation">Ângulo base = 90 − (% de 1 SD × 0,30)</div>
-<table><thead><tr><th>Distância</th><th>Partes</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>⅙ SD</td><td>5</td><td>85°</td><td>2,4</td></tr><tr><td>⅓ SD</td><td>10</td><td>80°</td><td>2,4</td></tr><tr><td>½ SD</td><td>15</td><td>75°</td><td>2,4</td></tr><tr><td>⅔ SD</td><td>20</td><td>70°</td><td>2,4</td></tr><tr><td>⅚ SD</td><td>25</td><td>65°</td><td>2,4</td></tr><tr><td>1 SD</td><td>30</td><td>60°</td><td>2,4–2,5</td></tr></tbody></table>
+<h2 id="formula-title">Fórmula profissional de 2,4 barras</h2><p>No método de ângulo fixo, a calculadora usa a tabela sem vento. Ela estima a força pela expressão k × √(SD / sen(2θ)), com θ em graus e k ajustado por mobile à <a href="https://caverna-gb.erotides.dev/calculadora">tabela da Caverna GB</a>. O modo automático limita o ângulo a 70° para evitar arcos muito altos. Se você já tem um ângulo no jogo, digite-o diretamente no campo de ângulo exato (por exemplo, 52°). O modo manual calcula a força de referência para esse ângulo, sem compensar o vento.</p><h3>Alternativa de força fixa</h3><p>Método clássico de força quase fixa para Armor e Turtle: divida 1 SD clássica em 30 partes, calcule o ângulo e corrija o vento mantendo a força próxima de 2,4 barras.</p><div class="equation">Ângulo = 90 − (distância em partes)</div><div class="equation">Ângulo base = 90 − (% de 1 SD × 0,30)</div>
+<table><thead><tr><th>Distância</th><th>Partes</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>⅙ SD</td><td>5</td><td>85°</td><td>2,4</td></tr><tr><td>⅓ SD</td><td>10</td><td>80°</td><td>2,4</td></tr><tr><td>½ SD</td><td>15</td><td>75°</td><td>2,4</td></tr><tr><td>⅔ SD</td><td>20</td><td>70°</td><td>2,4</td></tr><tr><td>⅚ SD</td><td>25</td><td>65°</td><td>2,4</td></tr><tr><td>1 SD</td><td>30</td><td>60°</td><td>2,4</td></tr></tbody></table>
 <div class="tip"><strong>Exemplo:</strong> ½ SD → 15 partes → 90 − 15 = 75°. Use aproximadamente 2,4 barras sem vento.</div>
-<h3>Quando mudar de método</h3><ul><li>Alvo mais distante, vento contrário forte ou diferença de altura.</li><li>Ângulo calculado fora da faixa disponível ou do true angle.</li><li>Armor em terreno plano pode não conseguir atingir os ângulos altos da fórmula.</li></ul><p>Experimente o Banpao (aproximadamente 3 barras) em terreno favorável e vento zero:</p><table><thead><tr><th>Distância</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>½ SD</td><td>80°</td><td>2,80</td></tr><tr><td>1 SD</td><td>70°</td><td>2,95</td></tr><tr><td>1½ SD</td><td>60°</td><td>3,05</td></tr></tbody></table><p class="muted">Referências aproximadas: valide no seu servidor. Os valores acima não garantem impacto.</p><a class="action-link" href="#calculadora">Abrir calculadora →</a>
+<h3>Quando mudar de método</h3><ul><li>Alvo mais distante, vento contrário forte ou diferença de altura.</li><li>Ângulo calculado fora da faixa disponível ou do true angle.</li><li>Armor em terreno plano pode não conseguir atingir os ângulos altos da fórmula.</li></ul><p>No BJSL, a potência de referência a 70° controla a distância. Informe o fator específico com sinal para corrigir o ângulo. <a href="https://gamefaqs.gamespot.com/pc/582632-gunbound/faqs/31845">Guia BJSL para Ice</a>.</p><p>Experimente o <a href="https://caverna-gb.erotides.dev/tutoriais/banpao-3-bar-no-gunbound-guia-definitivo-de-mira-vento-e-microajustes">Banpao</a> (aproximadamente 3 barras) em terreno favorável e vento zero:</p><table><thead><tr><th>Distância</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>½ SD</td><td>80°</td><td>2,95</td></tr><tr><td>1 SD</td><td>70°</td><td>3,00</td></tr><tr><td>1½ SD</td><td>60°</td><td>3,05</td></tr></tbody></table><p class="muted">Referências aproximadas: valide no seu servidor. Os valores acima não garantem impacto.</p><a class="action-link" href="#calculadora">Abrir calculadora →</a>
 </section>
 <section id="vento" class="panel tab-panel guide" hidden aria-labelledby="vento-title">
-<h2 id="vento-title">Dominando o vento</h2><p>O vento altera a trajetória. Quanto mais tempo o projétil permanece no ar, mais importante costuma ser a compensação. Para os tiros altos do método 2,4, corrija o ângulo conforme a intensidade e a direção relativa ao disparo.</p>
+<h2 id="vento-title">Dominando o vento</h2><p>A tabela abaixo se aplica ao método de 2,4 barras. Para o Banpao, selecione o método na calculadora para consultar os fatores por distância. O vento altera a trajetória. Quanto mais tempo o projétil permanece no ar, mais importante costuma ser a compensação. Para os tiros altos do método 2,4, corrija o ângulo conforme a intensidade e a direção relativa ao disparo.</p>
 <div class="equation">Ângulo final ≈ Ângulo base + (vento × fator)</div>
 <p class="muted">Tabela para um disparo à direita. Invertendo o sentido do tiro, inverta as direções horizontais.</p>
 <div class="wind-guide"><div>↖ <strong>−0,35°</strong><small>Contra e cima</small></div><div>↑ <strong>− força</strong><small>0,1 barra / 7 vento</small></div><div>↗ <strong>+0,70°</strong><small>A favor e cima</small></div><div>← <strong>−0,60°</strong><small>Contra</small></div><div class="center-cell">→<small>Sentido do tiro</small></div><div>→ <strong>+0,60°</strong><small>A favor</small></div><div>↙ <strong>Variável</strong><small>Contra e baixo</small></div><div>↓ <strong>+ força</strong><small>0,1 barra / 7 vento</small></div><div>↘ <strong>+0,25°</strong><small>A favor e baixo</small></div></div>
 <table><thead><tr><th>Exemplo (½ SD, vento 10)</th><th>Ângulo</th></tr></thead><tbody><tr><td>Vento zero (base)</td><td>75°</td></tr><tr><td>Vento 10 a favor (+6)</td><td>81°</td></tr><tr><td>Vento 10 contra (−6)</td><td>69°</td></tr><tr><td>Vento 10 a favor e cima (+7)</td><td>82°</td></tr></tbody></table>
-<div class="tip"><strong>Cuidado:</strong> vento diagonal contra e para baixo não tem correção fixa confiável nesta tabela. A calculadora sinaliza essa condição; ajuste por tentativa controlada. Se o ângulo ultrapassar 90° ou cair abaixo de 60°, use outro método.</div><a class="action-link" href="#calculadora">Abrir calculadora →</a>
+<div class="tip"><strong>Cuidado:</strong> vento diagonal contra e para baixo não tem correção fixa confiável nesta tabela. O método de 2,4 barras sinaliza essa condição; ajuste por tentativa controlada. Se o ângulo ultrapassar 90° ou cair abaixo de 60°, use outro método.</div><a class="action-link" href="#calculadora">Abrir calculadora →</a>
 </section>
 <section id="delay" class="panel tab-panel guide" hidden aria-labelledby="delay-title">
 <h2 id="delay-title">Delay: o segredo para ganhar partidas</h2><p>O delay acumulado influencia a ordem em que os jogadores voltam a agir. Disparos mais pesados e tempo gasto durante o turno podem atrasar sua próxima jogada; use o Tiro 1 quando ele já resolve a situação.</p>
@@ -139,14 +142,17 @@ let displayMode='wide';
 try{if(localStorage.getItem('gb-display-mode')==='classic')displayMode='classic'}catch(e){}
 const visibleToSD=pct=>pct*screenWidth/100/pixelsPerSD[displayMode];
 const fmt=(n,max=2,min=0)=>n.toLocaleString('pt-BR',{maximumFractionDigits:max,minimumFractionDigits:min});
-const visiblePercent=()=>clamp(num($('distance'),0),0,100);
+const maxPct=()=>pixelsPerSD[displayMode]/9.6;
+const visiblePercent=()=>clamp(num($('distance')),0,maxPct());
 function updateDistanceReadout(){
  const pct=visiblePercent(), sd=visibleToSD(pct), px=pct*screenWidth/100, wide=displayMode==='wide';
+ $('distance').max=$('range').max=maxPct();$('pixels').max=2*pixelsPerSD[displayMode];
+ if(document.activeElement!==$('sd-input'))$('sd-input').value=String(+sd.toFixed(6));
  $('display-mode').value=$('guide-mode').value=displayMode;
  if(document.activeElement!==$('pixels'))$('pixels').value=String(Math.round(px*100)/100);
  $('mode-hint').textContent=wide?'75% da tela visível = 1 SD. Tela inteira = 1,333 SD.':'100% da tela visível = 1 SD.';
  $('sd-result').textContent=fmt(sd,3,3)+' SD';
- $('sd-details').textContent='· '+fmt(sd*100)+'% de 1 SD · '+fmt(sd*30)+' partes';
+ $('sd-details').textContent='· '+fmt(sd*100)+'% de 1 SD · '+fmt(sd*($('method').value==='ban'?20:30))+' partes ('+($('method').value==='ban'?20:30)+'/SD)';
  $('guide-ruler').style.setProperty('--sd-end',wide?'75%':'100%');
  $('guide-scale').textContent=wide?'Área verde = 1 SD (75% da tela); a área cinza adicional representa ⅓ SD.':'Área verde = 1 SD (100% da tela).';
  $('guide-example').textContent=wide?'Exemplo: a meia tela visível, informe 50% (960 px). A conversão resulta em 0,667 SD, ou 20 partes.':'Exemplo: a meia tela visível, informe 50% (960 px). A conversão resulta em 0,500 SD, ou 15 partes.';
@@ -156,40 +162,64 @@ function updateDistanceReadout(){
 function chooseDisplayMode(mode){
  displayMode=mode==='classic'?'classic':'wide';
  try{localStorage.setItem('gb-display-mode',displayMode)}catch(e){}
- render();
+ setVisiblePercent(visiblePercent());
 }
 function setVisiblePercent(pct){
- $('distance').value=String(Math.round(clamp(pct,0,100)*10000)/10000);
+ $('distance').value=String(Math.round(clamp(pct,0,maxPct())*10000)/10000);
  $('range').value=$('distance').value;
  render();
 }
 let face=1,dir='none';
+const forceAt=(m,x,a)=>scale[m]*Math.sqrt(x/Math.sin(a*Math.PI/90));
+const angles=[40,45,50,55,60,65,70,75,80];
+$('lookup-mobile').innerHTML=$('mobile').innerHTML;
+function matrix(){
+ const m=$('lookup-mobile').value, cols=Array.from({length:16},(_,i)=>i+1);
+ $('matrix').innerHTML='<thead><tr><th>Ângulo</th>'+cols.map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+angles.map(a=>'<tr><td>'+a+'°</td>'+cols.map(n=>{
+ const p=forceAt(m,n/8,a);
+ return '<td>'+(p>4?'—':'<button data-shot="'+a+','+n+'" title="'+a+'° · '+fmt(n/8,3)+' SD">'+fmt(p,2,2)+'</button>')+'</td>'
+ }).join('')+'</tr>').join('')+'</tbody>';
+}
+$('lookup-mobile').onchange=matrix;
+$('matrix').onclick=e=>{
+ const b=e.target.closest('[data-shot]');if(!b)return;
+ const [a,n]=b.dataset.shot.split(',');
+ $('reset').onclick();$('mobile').value=$('lookup-mobile').value;$('aim').value='manual';$('manual-angle').value=a;
+ setVisiblePercent(n/8*pixelsPerSD[displayMode]/19.2);location.hash='calculadora';
+};
+matrix();
 function calculate(distance,wind,direction,facing,mobile){
- const base=90-distance*.3;
- let power=distance>=95?2.5:2.4,correction=0,reason='';
- if(!wind || $('aim').value!=='auto'||!['Armor','Turtle'].includes(mobile)){
-  const aim=$('aim').value;
-  const angle=aim==='auto'?Math.round(Math.min(70,base)):aim==='manual'?num($('manual-angle'),NaN):Number(aim);
-  if(!Number.isInteger(angle)||angle<1||angle>89)return {angle:null,power:null,reason:'Informe um ângulo inteiro entre 1° e 89° para estimar a força.'};
-  const p=scale[mobile]*Math.sqrt(distance/100/Math.sin(angle*Math.PI/90));
-  const note=wind?'Vento não compensado. Valores para vento zero. ':'Vento zero. ';
-  const tip=({Nak:'Use o Tiro 1. O Tiro 2 atravessa o solo.',Kalsiddon:'A abertura dos mísseis depende da trajetória.', 'J. Frog':'A força indica onde o projétil toca o chão antes de deslizar.',Dragon:'Considere a altura de voo.',Knight:'Confira a linha de ataque do satélite.',Boomer:'O vento pode inverter a trajetória.'})[mobile]||'Confira o ângulo disponível no terreno.';
-  return {base:angle,angle,power:p>4?null:p,reason:note+(p>4?'Excede 4 barras. Aproxime o ângulo de 45°.':tip)};
+ const x=Math.round(distance*1e4)/1e6,mode=$('method').value,ban=mode==='ban',fixed=mode==='fixed',bj=mode==='bjsl';
+ const fail=reason=>({angle:null,power:null,reason});
+ const relative=facing===1?direction:({ne:'nw',nw:'ne',e:'w',w:'e',se:'sw',sw:'se'}[direction]||direction);
+ const k=clamp((x-.5)*2,0,2),lerp=(a,b,c)=>k<=1?a+(b-a)*k:b+(c-b)*(k-1);
+ const factors=ban?{nw:-lerp(.4,.4,.3),w:-.6,sw:-lerp(.4,.5,.5),ne:lerp(.55,.7,.8),e:lerp(.6,.6,.65),se:lerp(.35,.25,.25)}:{ne:.7,e:.6,se:.25,nw:-.35,w:-.6};
+ $('aim-box').hidden=!fixed;$('height-delta').disabled=!fixed;$('factor-box').hidden=!bj;
+ $('method-info').textContent=fixed?'A força varia com a distância. O automático escolhe o ângulo sem mudar de método.':bj?'A força é calculada a 70°. Com vento, informe o fator da direção relativa.':'Armor e Turtle · '+(ban?'20 partes por SD, de ¼ a 1,5 SD. Potência interpolada.':'30 partes por SD, de ⅙ a 1 SD.');
+ $('chart').textContent=fixed?'Referência sem vento · '+mobile:bj?'BJSL 70° · '+mobile+' · ajuste = vento × fator informado':!['Armor','Turtle'].includes(mobile)?'Sem tabela para este mobile.':'Fatores para '+mobile+' · tiro para a direita (espelhe para a esquerda)\n'+['nw','n','ne','w','e','sw','s','se'].map((d,i)=>['↖','↑','↗','←','→','↙','↓','↘'][i]+' '+(d==='n'||d==='s'?(d==='n'?'−':'+')+'0,1 barra / '+(ban?6:7):factors[d]==null?'sem fator':fmt(factors[d],3)+'°')).join('  ·  ')+(ban?'\nInterpolação entre ½, 1 e 1,5 SD.':'');
+ if(x<.000001||x>2.000001)return fail('Informe uma distância maior que zero e até 2 SD.');
+ if(fixed){
+ const aim=$('aim').value,a=aim==='auto'?Math.round(clamp(90-30*x,40,70)):aim==='manual'?num($('manual-angle'),NaN):Number(aim);
+ if(!Number.isInteger(a)||a<1||a>89)return fail('Informe um ângulo inteiro entre 1° e 89°.');
+ const h=num($('height-delta'))/1440,den=1-h/(x*Math.tan(a*Math.PI/180));
+ if(den<=0)return fail('Alvo acima da linha de mira. Aumente o ângulo.');
+ const p=forceAt(mobile,x,a)/Math.sqrt(den);
+ return {angle:a,power:p>4?null:p,reason:(wind?'Vento não compensado. ':'')+(h?'Desnível experimental por trajetória parabólica. ':'')+(p>4?'Excede 4 barras.':a<40||a>80||x<.125?'Extrapolação fora da tabela.':'Estimativa sem vento. Confira o ângulo disponível.')};
  }
- if(wind&&direction==='none')return {base,angle:null,power:null,reason:'Selecione a direção da seta do vento.'};
- if(wind&&direction!=='none'){
-  const relative=facing===1?direction:({ne:'nw',nw:'ne',e:'w',w:'e',se:'sw',sw:'se'}[direction]||direction);
-  const factors={ne:.7,e:.6,se:.25,nw:-.35,w:-.6};
-  if(relative==='n'||relative==='s')power+=(relative==='n'?-1:1)*wind/70;
-  else if(relative in factors)correction=wind*factors[relative];
-  else return {base,angle:null,power:null,reason:'Vento contra e para baixo: correção depende da trajetória. Use a referência sem vento e ajuste no treino.'};
+ if(wind&&direction==='none')return fail('Selecione a direção do vento.');
+ if(!bj&&!['Armor','Turtle'].includes(mobile))return fail('Use Armor ou Turtle para este método.');
+ if(!bj&&(x<(ban?.25:1/6)-.000001||x>(ban?1.5:1)+.000001))return fail('Distância fora da faixa deste método.');
+ const base=bj?70:90-x*(ban?20:30);
+ let power=bj?forceAt(mobile,x,70):ban?2.9+.05*clamp((x-.25)*4,0,1)+.05*clamp((x-.75)*4,0,2):2.4,correction=0;
+ if(wind){
+ if(bj){const f=num($('factor'),NaN);if(!Number.isFinite(f))return fail('Informe o fator BJSL com sinal.');correction=wind*f}
+ else if(relative==='n'||relative==='s')power+=(relative==='n'?-1:1)*wind/(ban?60:70);
+ else if(factors[relative]==null||ban&&x>1&&['sw','w'].includes(relative))return fail('Sem ajuste confiável para este vento e distância.');
+ else correction=wind*factors[relative];
  }
  const angle=base+correction;
- if(angle<60||angle>90)reason='Fora da faixa usual (60°–90°): use outro método ou ajuste a força.';
- else if(wind>=15)reason='Vento forte: a fórmula é menos confiável; confira o alcance e a direção.';
- else if(mobile==='Armor')reason='Confira a inclinação do terreno: Armor pode não alcançar esse ângulo.';
- else reason='Referência estimada; confira altura e true angle.';
- return {base,angle,power,correction,reason};
+ if(angle<1||angle>89)return fail('Ângulo fora de 1° a 89°. Escolha outro método.');
+ return {angle,base,power:power>4?null:power,correction,reason:power>4?'Excede 4 barras.':'Terreno plano · '+(bj?'BJSL adaptado à tabela sem vento.':ban?'Banpao aproximado.':'Referência clássica de potência fixa.')+(angle<60||wind>=15?' Menor confiança neste tiro.':'')};
 }
 function buttons(){
  document.querySelectorAll('[data-dir]').forEach(b=>{const active=b.dataset.dir===dir;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});
@@ -199,9 +229,9 @@ function buttons(){
 function render(){
  updateDistanceReadout();
  const d=visibleToSD(visiblePercent())*100,w=clamp(num($('wind')),0,30),m=$('mobile').value;
- // O modelo anterior foi limitado a 0,15–1 SD; não truncar a distância convertida.
- const r=d<15-1e-8||d>100+1e-8?{angle:null,power:null,reason:'Conversão válida, mas fora da faixa da estimativa de tiro (0,15 a 1 SD).'}:calculate(clamp(d,15,100),w,dir,face,m);
- $('angle').textContent=r.angle===null?'—':Math.round(r.angle)+'°';
+ const r=calculate(d,w,dir,face,m);
+ $('slice').textContent=r.power===null?'':fmt(r.power*25,2)+'% da barra completa';
+ $('angle').textContent=r.angle===null?'—':fmt(r.angle,2)+'°';
  $('power').textContent=r.power===null?'—':r.power.toFixed(2).replace('.',',');
  $('powerbar').style.width=r.power===null?'0%':clamp(r.power/4*100,0,100)+'%';
  $('correction').textContent=r.angle===null?'Sem estimativa de mira':r.correction===undefined?'Referência sem vento':'Base '+Math.round(r.base)+'°'+(r.correction===undefined?'':' · vento '+(r.correction>=0?'+':'')+r.correction.toFixed(1).replace('.',',')+'°');
@@ -216,20 +246,24 @@ $('guide-mode').onchange=()=>chooseDisplayMode($('guide-mode').value);
 $('distance').oninput=()=>{$('range').value=visiblePercent();render()};
 $('distance').onchange=()=>setVisiblePercent(visiblePercent());
 $('range').oninput=()=>setVisiblePercent(num($('range')));
-$('pixels').oninput=()=>setVisiblePercent(clamp(num($('pixels')),0,screenWidth)*100/screenWidth);
+$('pixels').oninput=()=>setVisiblePercent(clamp(num($('pixels')),0,2*pixelsPerSD[displayMode])*100/screenWidth);
 $('pixels').onchange=()=>{$('pixels').value=String(Math.round(visiblePercent()*screenWidth)/100);render()};
 sync($('wind'),$('windrange'),0,30,0);
 $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-dist]');if(b)setVisiblePercent(Number(b.dataset.dist))});
-$('side').addEventListener('click',e=>{const b=e.target.closest('[data-face]');if(b){face=Number(b.dataset.face);render()}});
-$('direction').addEventListener('click',e=>{const b=e.target.closest('[data-dir]');if(b){dir=b.dataset.dir;if(dir==='none')$('wind').value=$('windrange').value=0;render()}});
+$('side').addEventListener('click',e=>{const b=e.target.closest('[data-face]');if(b){$('factor').value='';face=Number(b.dataset.face);render()}});
+$('direction').addEventListener('click',e=>{const b=e.target.closest('[data-dir]');if(b){if(dir!==b.dataset.dir)$('factor').value='';dir=b.dataset.dir;if(dir==='none')$('wind').value=$('windrange').value=0;render()}});
 function windStep(delta){$('wind').value=$('windrange').value=clamp(num($('wind'))+delta,0,30);render()}
 $('minus').onclick=()=>windStep(-1);$('plus').onclick=()=>windStep(1);
-$('mobile').onchange=render;$('seconds').oninput=render;
+$('method').onchange=render;
+$('sd-input').oninput=()=>setVisiblePercent(num($('sd-input'))*pixelsPerSD[displayMode]/19.2);
+$('sd-input').onchange=()=>{$('sd-input').value=+visibleToSD(visiblePercent()).toFixed(6)};
+$('factor').oninput=$('height-delta').oninput=render;
+$('mobile').onchange=()=>{$('factor').value='';$('lookup-mobile').value=$('mobile').value;matrix();render()};$('seconds').oninput=render;
 $('seconds').onchange=()=>{$('seconds').value=clamp(num($('seconds')),0,20);render()};
-$('reset').onclick=()=>{face=1;dir='none';$('aim').value='auto';$('manual-angle').value='';$('distance').value=$('range').value=50;$('wind').value=$('windrange').value=0;$('seconds').value=0;render()};
+$('reset').onclick=()=>{$('method').value='fixed';$('height-delta').value=0;$('factor').value='';face=1;dir='none';$('aim').value='auto';$('manual-angle').value='';$('distance').value=$('range').value=50;$('wind').value=$('windrange').value=0;$('seconds').value=0;render()};
 render();
 
-const validTabs=["calculadora","distancia","formula","vento","delay","fenomenos","vantagens","estrategias","estudo"];
+const validTabs=["calculadora","forcas","distancia","formula","vento","delay","fenomenos","vantagens","estrategias","estudo"];
 const sidebar=document.querySelector('.sidebar');
 const pages=[...document.querySelectorAll('.tab-panel')];
 function showTab(){
