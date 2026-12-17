@@ -21,7 +21,7 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 <div class="layout">
 <section class="panel" aria-labelledby="calc-title">
 <h2 id="calc-title">Calculadora de tiro</h2>
-<div class="field"><label for="mobile">Mobile</label><select id="mobile"><option>Armor</option><option>Turtle</option><option>Mage</option><option>Boomer</option><option>Nak</option><option>Trico</option><option>Lightning</option><option>JD</option><option>Ice</option><option>Aduka</option><option>A. Sate</option><option>Bigfoot</option><option>Raon</option><option>Grub</option></select><p class="mini muted" style="margin-top:7px">Mira: Armor e Turtle · Delay: todos os mobiles da tabela</p></div>
+<div class="field"><label for="mobile">Mobile</label><select id="mobile"><option>Armor</option><option>Turtle</option><option>Mage</option><option>Boomer</option><option>Nak</option><option>Trico</option><option>Lightning</option><option>JD</option><option>Ice</option><option>Aduka</option><option>A. Sate</option><option>Bigfoot</option><option>Raon</option><option>Grub</option><option>Knight</option><option>Dragon</option></select><p class="mini muted" style="margin-top:7px">Mira: Armor e Turtle · Delay: todos os mobiles da tabela</p></div>
 <div class="field">
 <div class="row between"><label for="distance">Distância (% de uma tela)</label><input id="distance" type="number" min="15" max="100" step="0.1" value="50" aria-label="Distância em porcentagem da tela"></div>
 <input id="range" type="range" min="15" max="100" step="0.1" value="50" aria-label="Ajustar distância">
@@ -47,7 +47,7 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 <h2>Delay dos mobiles</h2>
 <div class="delay-seconds"><label for="seconds" style="margin:0">Tempo do turno (s)</label><input type="number" id="seconds" min="0" max="20" value="0" step="1"></div>
 <table><thead><tr><th>Mobile</th><th>Tiro 1</th><th>Tiro 2</th><th>SS</th></tr></thead><tbody id="delay-table"></tbody></table>
-<p class="mini muted" style="margin-top:12px">Delay clássico, com tempo adicionado (10/s; Turtle 12/s). Não inclui itens ou outras regras do servidor.</p>
+<p class="mini muted" style="margin-top:12px">Delay clássico, com tempo adicionado (10/s; Turtle 12/s). Knight e Dragon: referência World Champion (800/950/1390), não validada no servidor. Não inclui itens ou outras regras do servidor.</p>
 </section>
 
 </div>
@@ -77,7 +77,7 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 <section id="delay" class="panel tab-panel guide" hidden aria-labelledby="delay-title">
 <h2 id="delay-title">Delay: o segredo para ganhar partidas</h2><p>O delay acumulado influencia a ordem em que os jogadores voltam a agir. Disparos mais pesados e tempo gasto durante o turno podem atrasar sua próxima jogada; use o Tiro 1 quando ele já resolve a situação.</p>
 <div class="equation">Delay = custo do disparo + tempo do turno × taxa + itens</div>
-<p>Referência clássica: 10 pontos por segundo, até 20 segundos; Turtle tem referência de 12/s. Itens e regras de cada servidor podem alterar o total.</p>
+<p>Referência clássica: 10 pontos por segundo, até 20 segundos; Turtle tem referência de 12/s. Itens e regras de cada servidor podem alterar o total. Knight e Dragon usam referência World Champion: base 550 + custos 250/400/840.</p>
 <div class="comparison"><div><small>Armor · Tiro 2 · 5 s</small><strong>1010</strong><span>960 + 50</span></div><div><small>Armor · Tiro 2 · 20 s</small><strong>1160</strong><span>960 + 200</span></div></div><p>Economizar 15 segundos representa 150 pontos de delay nesse exemplo.</p>
 <table><thead><tr><th>Mobile</th><th>Tiro 1</th><th>Tiro 2</th><th>SS</th></tr></thead><tbody id="base-delay"></tbody></table>
 <h3>Como ganhar vantagem</h3><ul><li>Calcule o próximo disparo enquanto os adversários jogam.</li><li>Compare a ordem dos próximos turnos antes de usar Dual ou SS.</li><li>Finalize com Tiro 1 se ele for suficiente, sem gastar delay desnecessário.</li><li>Planeje um potencial turno extra em vez de maximizar apenas o dano imediato.</li></ul><a class="action-link" href="#calculadora">Abrir calculadora →</a>
@@ -90,7 +90,7 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 <section id="vantagens" class="panel tab-panel guide" hidden aria-labelledby="vantagens-title">
 <h2 id="vantagens-title">Vantagens entre os tipos de mobiles</h2><p>A resistência depende da classe de defesa do alvo e do tipo de ataque usado. Nem todo mobile de uma categoria usa o mesmo tipo de ataque.</p>
 <table class="matchups"><thead><tr><th>Tipo de ataque</th><th>Forte contra</th><th>Fraco contra</th></tr></thead><tbody><tr><td>Impacto</td><td class="good">Escudo</td><td class="bad">Mecânico</td></tr><tr><td>Laser</td><td class="good">Biológico</td><td class="bad">Escudo</td></tr><tr><td>Eletricidade</td><td class="good">Mecânico</td><td class="bad">Biológico</td></tr><tr><td>Explosão</td><td>Neutro</td><td>Neutro</td></tr></tbody></table>
-<h3>Exemplos de defesa</h3><div class="topic-grid"><article><h3>Mecânico</h3><p>Armor e Nak</p></article><article><h3>Escudo</h3><p>Mage e JD</p></article><article><h3>Biológico</h3><p>Boomer e Turtle</p></article></div>
+<h3>Todos os 16 mobiles clássicos</h3><div style="overflow-x:auto"><table class="matchups"><thead><tr><th>Mobile</th><th>Defesa</th><th>Ataque</th><th>Forte contra</th><th>Fraco contra</th></tr></thead><tbody><tr><td>Armor</td><td>Mecânico</td><td>Explosão</td><td class="good">—</td><td class="bad">—</td></tr><tr><td>Turtle</td><td>Biológico</td><td>Impacto</td><td class="good">Escudo</td><td class="bad">Mecânico</td></tr><tr><td>Mage</td><td>Escudo</td><td>Laser</td><td class="good">Biológico</td><td class="bad">Escudo</td></tr><tr><td>Boomer</td><td>Biológico</td><td>Impacto</td><td class="good">Escudo</td><td class="bad">Mecânico</td></tr><tr><td>Nak</td><td>Mecânico</td><td>Impacto</td><td class="good">Escudo</td><td class="bad">Mecânico</td></tr><tr><td>Trico</td><td>Biológico</td><td>Explosão</td><td class="good">—</td><td class="bad">—</td></tr><tr><td>Lightning</td><td>Escudo</td><td>Eletricidade</td><td class="good">Mecânico</td><td class="bad">Biológico</td></tr><tr><td>JD</td><td>Escudo</td><td>Eletricidade</td><td class="good">Mecânico</td><td class="bad">Biológico</td></tr><tr><td>Ice</td><td>Biológico</td><td>Impacto</td><td class="good">Escudo</td><td class="bad">Mecânico</td></tr><tr><td>Aduka</td><td>Mecânico</td><td>Eletricidade / Laser</td><td class="good">Mecânico / Biológico</td><td class="bad">Biológico / Escudo</td></tr><tr><td>A. Sate</td><td>Escudo</td><td>Laser</td><td class="good">Biológico</td><td class="bad">Escudo</td></tr><tr><td>Bigfoot</td><td>Mecânico</td><td>Explosão</td><td class="good">—</td><td class="bad">—</td></tr><tr><td>Raon</td><td>Mecânico</td><td>Explosão</td><td class="good">—</td><td class="bad">—</td></tr><tr><td>Grub</td><td>Biológico</td><td>Eletricidade</td><td class="good">Mecânico</td><td class="bad">Biológico</td></tr><tr><td>Knight</td><td>Mecânico</td><td>Laser</td><td class="good">Biológico</td><td class="bad">Escudo</td></tr><tr><td>Dragon</td><td>Biológico</td><td>Explosão</td><td class="good">—</td><td class="bad">—</td></tr></tbody></table></div><p>As classes de Knight e Dragon seguem a referência World Champion; alguns servidores os classificam como especiais. Aduka depende do disparo. <a href="https://strategywiki.org/wiki/Gunbound/Mobiles">Referência de mobiles e delay dos raros</a> · <a href="https://gbth.fun/mobiles.php?lang=en">Classes de ataque e defesa</a>.</p>
 <p class="muted">Em referências clássicas, os modificadores podem ficar em torno de ±4%, dependendo das regras do servidor. Não deixe de priorizar uma eliminação ou oportunidade de bunge por causa de uma pequena vantagem de tipo.</p>
 </section>
 <section id="estrategias" class="panel tab-panel guide" hidden aria-labelledby="estrategias-title">
@@ -111,14 +111,14 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const stats={Armor:[770,960,1320],Turtle:[740,890,1290],Mage:[750,900,1300],Boomer:[730,880,1280],Nak:[760,910,1310],Trico:[740,890,1290],Lightning:[750,800,1300],JD:[740,830,1290],Ice:[740,890,1290],Aduka:[760,910,1310],'A. Sate':[730,880,1280],Bigfoot:[770,920,1320],Raon:[750,900,1300],Grub:[740,890,1290]};
+const stats={Armor:[770,960,1320],Turtle:[740,890,1290],Mage:[750,900,1300],Boomer:[730,880,1280],Nak:[760,910,1310],Trico:[740,890,1290],Lightning:[750,800,1300],JD:[740,830,1290],Ice:[740,890,1290],Aduka:[760,910,1310],'A. Sate':[730,880,1280],Bigfoot:[770,920,1320],Raon:[750,900,1300],Grub:[740,890,1290],Knight:[800,950,1390],Dragon:[800,950,1390]};
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const num=(el,fallback=0)=>el.value.trim()===''?fallback:Number(el.value);
 let face=1,dir='none';
 function calculate(distance,wind,direction,facing,mobile){
  const base=90-distance*.3;
  let power=distance>=95?2.5:2.4,correction=0,reason='';
- if(!['Armor','Turtle'].includes(mobile))return {base,angle:null,power:null,reason:'Fórmula de mira disponível apenas para Armor e Turtle.'};
+ if(!['Armor','Turtle'].includes(mobile))return {base,angle:null,power:null,reason:'Fórmula de mira disponível apenas para Armor e Turtle; para este mobile, use o delay e consulte o guia de vantagens.'};
  if(wind&&direction==='none')return {base,angle:null,power:null,reason:'Selecione a direção da seta do vento.'};
  if(wind&&direction!=='none'){
   const relative=facing===1?direction:({ne:'nw',nw:'ne',e:'w',w:'e',se:'sw',sw:'se'}[direction]||direction);
@@ -145,7 +145,7 @@ function render(){
  $('angle').textContent=r.angle===null?'—':Math.round(r.angle)+'°';
  $('power').textContent=r.power===null?'—':r.power.toFixed(2).replace('.',',');
  $('powerbar').style.width=r.power===null?'0%':clamp(r.power/4*100,0,100)+'%';
- $('correction').textContent='Base '+Math.round(r.base)+'°'+(r.correction===undefined?'':' · vento '+(r.correction>=0?'+':'')+r.correction.toFixed(1).replace('.',',')+'°');
+ $('correction').textContent=r.angle===null?'Sem estimativa de mira':'Base '+Math.round(r.base)+'°'+(r.correction===undefined?'':' · vento '+(r.correction>=0?'+':'')+r.correction.toFixed(1).replace('.',',')+'°');
  $('notice').textContent=r.reason;
  const s=clamp(num($('seconds')),0,20);
  const rows=Object.entries(stats).map(([name,values])=>{const tr=document.createElement('tr');if(name===m)tr.className='highlight';[name,...values.map(v=>v+s*(name==='Turtle'?12:10))].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});return tr});
