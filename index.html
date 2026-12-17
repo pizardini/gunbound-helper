@@ -12,6 +12,8 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 @media(max-width:850px){.app-shell{grid-template-columns:1fr;gap:12px}.sidebar{position:relative;top:auto}.sidebar nav{display:none}.sidebar.open nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nav-heading{padding:3px 8px}#menu-toggle{display:block;font-size:12px}.guide{padding:18px}}
 @media(max-width:480px){.app-shell .layout .wind-layout{grid-template-columns:1fr}.sidebar.open nav{grid-template-columns:1fr}.guide{padding:14px}.guide h2{font-size:21px}.guide table td,.guide table th{padding:7px 3px;font-size:12px}.wind-guide>div{font-size:16px;padding:6px 2px}.wind-guide strong{font-size:12px}.topic-grid{grid-template-columns:1fr}.guide .equation{font-size:14px}}
 
+/* Calibração de distância do cliente GIS em Full HD. */
+.distance-modes select{width:100%}.distance-extra{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.distance-extra label{margin:0;font-size:13px}.distance-extra input[type=number]{width:112px}.distance-readout{padding:10px 12px;background:#11181d;border:1px solid var(--border);border-radius:7px;margin:10px 0 0;font-size:13px;line-height:1.5}.distance-readout strong{color:var(--accent);font-variant-numeric:tabular-nums}.sd-table-wrap{overflow-x:auto}#guide-ruler .ruler-track{border-bottom:3px solid var(--border);background:repeating-linear-gradient(to right,#51616c 0 1px,transparent 1px 25%),linear-gradient(to right,#26382b 0 var(--sd-end),#303b47 var(--sd-end) 100%)}#guide-ruler .ruler-track:after{content:"";position:absolute;left:var(--sd-end);top:0;bottom:0;border-left:2px solid var(--accent);pointer-events:none}#guide-ruler .ruler-values{font-variant-numeric:tabular-nums}.guide .distance-modes{max-width:360px}.distance-formula{margin-top:7px}
 </style>
 </head>
 <body>
@@ -22,10 +24,13 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 <section class="panel" aria-labelledby="calc-title">
 <h2 id="calc-title">Calculadora de tiro</h2>
 <div class="field"><label for="mobile">Mobile</label><select id="mobile"><option>Armor</option><option>Turtle</option><option>Mage</option><option>Boomer</option><option>Nak</option><option>Trico</option><option>Lightning</option><option>JD</option><option>Ice</option><option>Aduka</option><option>A. Sate</option><option>Bigfoot</option><option>Raon</option><option>Grub</option><option>Kalsiddon</option><option>J. Frog</option><option>Knight</option><option>Dragon</option></select><p class="mini muted" style="margin-top:7px">Força por mobile em vento zero · Delay World Champion</p></div>
+<div class="field distance-modes"><label for="display-mode">Modo de exibição (1920 × 1080)</label><select id="display-mode"><option value="wide">Wide · 1 SD = 1440 px</option><option value="classic">Clássico esticado · 1 SD = 1920 px</option></select><p class="mini muted distance-formula" id="mode-hint"></p></div>
 <div class="field">
-<div class="row between"><label for="distance">Distância (% de 1 SD clássica)</label><input id="distance" type="number" min="15" max="100" step="0.1" value="50" aria-label="Distância em porcentagem da tela"></div>
-<input id="range" type="range" min="15" max="100" step="0.1" value="50" aria-label="Ajustar distância">
-<div class="presets" id="presets"><button data-dist="25">¼</button><button data-dist="33.3">⅓</button><button data-dist="50">½</button><button data-dist="66.7">⅔</button><button data-dist="75">¾</button><button data-dist="100">1 tela</button></div>
+<div class="row between"><label for="distance">Distância horizontal (% da tela visível)</label><input id="distance" type="number" min="0" max="100" step="any" value="50" aria-label="Distância em porcentagem da tela visível"></div>
+<input id="range" type="range" min="0" max="100" step="0.1" value="50" aria-label="Ajustar distância na tela visível">
+<div class="presets" id="presets"><button data-dist="25">¼</button><button data-dist="33.3333">⅓</button><button data-dist="50">½</button><button data-dist="66.6667">⅔</button><button data-dist="75">¾</button><button data-dist="100">1 tela</button></div>
+<div class="distance-extra"><label for="pixels">Ou distância em pixels:</label><input id="pixels" type="number" min="0" max="1920" step="any" value="960"><span class="muted">px</span></div>
+<div class="distance-readout" aria-live="polite"><strong id="sd-result">0,667 SD</strong> <span id="sd-details">· 66,67% de 1 SD · 20 partes</span></div>
 </div>
 <div class="field"><label for="aim">Ângulo de treino</label><select id="aim"><option value="auto">Automático · 40° a 70°</option><option value="40">40°</option><option value="45">45°</option><option value="50">50°</option><option value="55">55°</option><option value="60">60°</option><option value="65">65°</option><option value="70">70°</option><option value="75">75°</option><option value="80">80°</option></select> <a href="#distancia">Como medir 1 SD</a><p class="mini muted">Com vento, o modo automático usa a correção clássica apenas para Armor e Turtle.</p></div>
 <div class="field"><label>Sentido do disparo</label><div class="side" id="side"><button data-face="-1" aria-pressed="false">← Esquerda</button><button data-face="1" aria-pressed="true" class="active">Direita →</button></div></div>
@@ -42,7 +47,7 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 </div>
 <div class="result" aria-live="polite"><div><span>Ângulo estimado</span><strong id="angle">75°</strong><small id="correction">Base 75° · vento 0°</small></div><div><span>Força estimada</span><strong id="power">2,40</strong><div class="bar"><span id="powerbar" style="width:60%"></span></div><div class="power-note">de 4 barras</div></div></div>
 <p class="notice" id="notice"></p>
-<details class="reference"><summary>Método alternativo · 2,4 para Armor e Turtle</summary><table><thead><tr><th>Distância</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>⅙ tela</td><td>85°</td><td>2,4</td></tr><tr><td>⅓ tela</td><td>80°</td><td>2,4</td></tr><tr><td>½ tela</td><td>75°</td><td>2,4</td></tr><tr><td>⅔ tela</td><td>70°</td><td>2,4</td></tr><tr><td>⅚ tela</td><td>65°</td><td>2,4</td></tr><tr><td>1 tela</td><td>60°</td><td>2,5</td></tr></tbody></table></details>
+<details class="reference"><summary>Método alternativo · 2,4 para Armor e Turtle</summary><table><thead><tr><th>Distância</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>⅙ SD</td><td>85°</td><td>2,4</td></tr><tr><td>⅓ SD</td><td>80°</td><td>2,4</td></tr><tr><td>½ SD</td><td>75°</td><td>2,4</td></tr><tr><td>⅔ SD</td><td>70°</td><td>2,4</td></tr><tr><td>⅚ SD</td><td>65°</td><td>2,4</td></tr><tr><td>1 SD</td><td>60°</td><td>2,5</td></tr></tbody></table></details>
 </section>
 <section class="panel">
 <h2>Delay dos mobiles</h2>
@@ -55,24 +60,29 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 </div>
 <section id="distancia" class="panel tab-panel guide" hidden aria-labelledby="distancia-title">
 <h2 id="distancia-title">Medindo a distância</h2>
-<p>A largura da área de jogo em 4:3 corresponde a <strong>1 Screen Distance (SD)</strong>. Considere a distância horizontal entre o seu mobile e o centro do inimigo, independentemente de onde a câmera estiver.</p>
-<div class="ruler" aria-label="Régua de distância de zero a uma tela"><div class="ruler-track"><span class="ruler-marker own">Você</span><span class="ruler-marker enemy">Alvo</span></div><div class="ruler-values"><span>0</span><span>¼</span><span>½</span><span>¾</span><span>1 SD</span></div></div>
-<div class="tip"><strong>Exemplo:</strong> Se o inimigo está a meia tela, informe 50% na calculadora.</div>
-<table><thead><tr><th>Distância</th><th>Porcentagem</th><th>Partes (30/tela)</th></tr></thead><tbody><tr><td>¼ tela</td><td>25%</td><td>7,5</td></tr><tr><td>⅓ tela</td><td>33,3%</td><td>10</td></tr><tr><td>½ tela</td><td>50%</td><td>15</td></tr><tr><td>⅔ tela</td><td>66,7%</td><td>20</td></tr><tr><td>¾ tela</td><td>75%</td><td>22,5</td></tr><tr><td>1 tela</td><td>100%</td><td>30</td></tr></tbody></table>
-<h3>Se estiver medindo em pixels</h3><p>Divida a diferença horizontal entre o alvo e seu mobile pela largura de 1 SD em pixels e multiplique por 100.</p><div class="equation">Distância (%) = (ΔX ÷ largura de 1 SD) × 100</div><p class="muted">Em 1920 × 1080 com campo ampliado horizontalmente e mesma escala vertical, use 1440 px por SD. Se a imagem 4:3 estiver esticada para preencher a tela, use 1920 px. Confira o zoom no treino.</p><a class="action-link" href="#calculadora">Abrir calculadora →</a>
+<p>A unidade <strong>Screen Distance (SD)</strong> corresponde à largura de uma tela clássica 4:3. Meça a distância horizontal entre seu mobile e o centro do alvo, sem considerar a largura total do mapa.</p>
+<div class="field distance-modes"><label for="guide-mode">Modo de exibição (1920 × 1080)</label><select id="guide-mode"><option value="wide">Wide · 1 SD = 1440 px</option><option value="classic">Clássico esticado · 1 SD = 1920 px</option></select></div>
+<div class="ruler" id="guide-ruler" style="--sd-end:75%" aria-label="Régua da tela visível"><div class="ruler-track"><span class="ruler-marker own">Você</span><span class="ruler-marker enemy">Alvo</span></div><div class="ruler-values"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><p class="mini muted" id="guide-scale" style="margin:10px 0 0"></p></div>
+<div class="tip" id="guide-example"></div>
+<h3>Conversão para Full HD</h3>
+<div class="sd-table-wrap"><table><thead><tr><th>Distância</th><th>Partes (30/SD)</th><th>Wide (% visível / px)</th><th>Clássico (% visível / px)</th></tr></thead><tbody><tr><td>⅙ SD</td><td>5</td><td>12,5% / 240</td><td>16,7% / 320</td></tr><tr><td>¼ SD</td><td>7,5</td><td>18,75% / 360</td><td>25% / 480</td></tr><tr><td>⅓ SD</td><td>10</td><td>25% / 480</td><td>33,3% / 640</td></tr><tr><td>½ SD</td><td>15</td><td>37,5% / 720</td><td>50% / 960</td></tr><tr><td>⅔ SD</td><td>20</td><td>50% / 960</td><td>66,7% / 1280</td></tr><tr><td>¾ SD</td><td>22,5</td><td>56,25% / 1080</td><td>75% / 1440</td></tr><tr><td>1 SD</td><td>30</td><td>75% / 1440</td><td>100% / 1920</td></tr></tbody></table></div>
+<h3>Se estiver medindo em pixels</h3><p>Subtraia as posições horizontais dos mobiles e use o valor absoluto da diferença (ΔX). Você pode informar diretamente os pixels na calculadora.</p>
+<div class="equation" id="guide-pixel-equation"></div>
+<div class="equation" id="guide-percent-equation"></div>
+<h3>Calibração no Meta Mine</h3><p>Nos prints em Full HD, a distância entre os mesmos alvos foi de aproximadamente 976 px no Wide e 1302 px no Clássico (razão ≈ 1,334). Tomando a tela clássica como 1 SD, concluímos que 1 SD ocupa 75% da tela Wide e 100% da tela Clássica.</p><p class="muted">Essa comparação valida a escala relativa de exibição, não os coeficientes físicos dos mobiles. A conversão em pixels acima considera 1920 × 1080.</p><a class="action-link" href="#calculadora">Abrir calculadora →</a>
 </section>
 <section id="formula" class="panel tab-panel guide" hidden aria-labelledby="formula-title">
-<h2 id="formula-title">Fórmula profissional de 2,4 barras</h2><p>A calculadora usa um modelo diferente em vento zero. Ela estima a força pela expressão k × √(SD / sen(2θ)), com θ em graus e k ajustado por mobile à <a href="https://caverna-gb.erotides.dev/calculadora">tabela da Caverna GB</a>. O modo automático limita o ângulo a 70° para evitar arcos muito altos.</p><h3>Alternativa de força fixa</h3><p>Método clássico de força quase fixa para Armor e Turtle: divida a tela em 30 partes, calcule o ângulo e corrija o vento mantendo a força próxima de 2,4 barras.</p><div class="equation">Ângulo = 90 − (distância em partes)</div><div class="equation">Ângulo base = 90 − (distância em % × 0,30)</div>
-<table><thead><tr><th>Distância</th><th>Partes</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>⅙ tela</td><td>5</td><td>85°</td><td>2,4</td></tr><tr><td>⅓ tela</td><td>10</td><td>80°</td><td>2,4</td></tr><tr><td>½ tela</td><td>15</td><td>75°</td><td>2,4</td></tr><tr><td>⅔ tela</td><td>20</td><td>70°</td><td>2,4</td></tr><tr><td>⅚ tela</td><td>25</td><td>65°</td><td>2,4</td></tr><tr><td>1 tela</td><td>30</td><td>60°</td><td>2,4–2,5</td></tr></tbody></table>
-<div class="tip"><strong>Exemplo:</strong> ½ tela → 15 partes → 90 − 15 = 75°. Use aproximadamente 2,4 barras sem vento.</div>
-<h3>Quando mudar de método</h3><ul><li>Alvo mais distante, vento contrário forte ou diferença de altura.</li><li>Ângulo calculado fora da faixa disponível ou do true angle.</li><li>Armor em terreno plano pode não conseguir atingir os ângulos altos da fórmula.</li></ul><p>Experimente o Banpao (aproximadamente 3 barras) em terreno favorável e vento zero:</p><table><thead><tr><th>Distância</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>½ tela</td><td>80°</td><td>2,80</td></tr><tr><td>1 tela</td><td>70°</td><td>2,95</td></tr><tr><td>1½ tela</td><td>60°</td><td>3,05</td></tr></tbody></table><p class="muted">Referências aproximadas: valide no seu servidor. Os valores acima não garantem impacto.</p><a class="action-link" href="#calculadora">Abrir calculadora →</a>
+<h2 id="formula-title">Fórmula profissional de 2,4 barras</h2><p>A calculadora usa um modelo diferente em vento zero. Ela estima a força pela expressão k × √(SD / sen(2θ)), com θ em graus e k ajustado por mobile à <a href="https://caverna-gb.erotides.dev/calculadora">tabela da Caverna GB</a>. O modo automático limita o ângulo a 70° para evitar arcos muito altos.</p><h3>Alternativa de força fixa</h3><p>Método clássico de força quase fixa para Armor e Turtle: divida 1 SD clássica em 30 partes, calcule o ângulo e corrija o vento mantendo a força próxima de 2,4 barras.</p><div class="equation">Ângulo = 90 − (distância em partes)</div><div class="equation">Ângulo base = 90 − (% de 1 SD × 0,30)</div>
+<table><thead><tr><th>Distância</th><th>Partes</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>⅙ SD</td><td>5</td><td>85°</td><td>2,4</td></tr><tr><td>⅓ SD</td><td>10</td><td>80°</td><td>2,4</td></tr><tr><td>½ SD</td><td>15</td><td>75°</td><td>2,4</td></tr><tr><td>⅔ SD</td><td>20</td><td>70°</td><td>2,4</td></tr><tr><td>⅚ SD</td><td>25</td><td>65°</td><td>2,4</td></tr><tr><td>1 SD</td><td>30</td><td>60°</td><td>2,4–2,5</td></tr></tbody></table>
+<div class="tip"><strong>Exemplo:</strong> ½ SD → 15 partes → 90 − 15 = 75°. Use aproximadamente 2,4 barras sem vento.</div>
+<h3>Quando mudar de método</h3><ul><li>Alvo mais distante, vento contrário forte ou diferença de altura.</li><li>Ângulo calculado fora da faixa disponível ou do true angle.</li><li>Armor em terreno plano pode não conseguir atingir os ângulos altos da fórmula.</li></ul><p>Experimente o Banpao (aproximadamente 3 barras) em terreno favorável e vento zero:</p><table><thead><tr><th>Distância</th><th>Ângulo</th><th>Força</th></tr></thead><tbody><tr><td>½ SD</td><td>80°</td><td>2,80</td></tr><tr><td>1 SD</td><td>70°</td><td>2,95</td></tr><tr><td>1½ SD</td><td>60°</td><td>3,05</td></tr></tbody></table><p class="muted">Referências aproximadas: valide no seu servidor. Os valores acima não garantem impacto.</p><a class="action-link" href="#calculadora">Abrir calculadora →</a>
 </section>
 <section id="vento" class="panel tab-panel guide" hidden aria-labelledby="vento-title">
 <h2 id="vento-title">Dominando o vento</h2><p>O vento altera a trajetória. Quanto mais tempo o projétil permanece no ar, mais importante costuma ser a compensação. Para os tiros altos do método 2,4, corrija o ângulo conforme a intensidade e a direção relativa ao disparo.</p>
 <div class="equation">Ângulo final ≈ Ângulo base + (vento × fator)</div>
 <p class="muted">Tabela para um disparo à direita. Invertendo o sentido do tiro, inverta as direções horizontais.</p>
 <div class="wind-guide"><div>↖ <strong>−0,35°</strong><small>Contra e cima</small></div><div>↑ <strong>− força</strong><small>0,1 barra / 7 vento</small></div><div>↗ <strong>+0,70°</strong><small>A favor e cima</small></div><div>← <strong>−0,60°</strong><small>Contra</small></div><div class="center-cell">→<small>Sentido do tiro</small></div><div>→ <strong>+0,60°</strong><small>A favor</small></div><div>↙ <strong>Variável</strong><small>Contra e baixo</small></div><div>↓ <strong>+ força</strong><small>0,1 barra / 7 vento</small></div><div>↘ <strong>+0,25°</strong><small>A favor e baixo</small></div></div>
-<table><thead><tr><th>Exemplo (½ tela, vento 10)</th><th>Ângulo</th></tr></thead><tbody><tr><td>Vento zero (base)</td><td>75°</td></tr><tr><td>Vento 10 a favor (+6)</td><td>81°</td></tr><tr><td>Vento 10 contra (−6)</td><td>69°</td></tr><tr><td>Vento 10 a favor e cima (+7)</td><td>82°</td></tr></tbody></table>
+<table><thead><tr><th>Exemplo (½ SD, vento 10)</th><th>Ângulo</th></tr></thead><tbody><tr><td>Vento zero (base)</td><td>75°</td></tr><tr><td>Vento 10 a favor (+6)</td><td>81°</td></tr><tr><td>Vento 10 contra (−6)</td><td>69°</td></tr><tr><td>Vento 10 a favor e cima (+7)</td><td>82°</td></tr></tbody></table>
 <div class="tip"><strong>Cuidado:</strong> vento diagonal contra e para baixo não tem correção fixa confiável nesta tabela. A calculadora sinaliza essa condição; ajuste por tentativa controlada. Se o ângulo ultrapassar 90° ou cair abaixo de 60°, use outro método.</div><a class="action-link" href="#calculadora">Abrir calculadora →</a>
 </section>
 <section id="delay" class="panel tab-panel guide" hidden aria-labelledby="delay-title">
@@ -107,7 +117,7 @@ main{max-width:1380px}.app-shell{display:grid;grid-template-columns:225px minmax
 </section>
 </div></div>
 
-<footer>Guia de treino · Alvos na mesma altura, sem obstáculos. As estimativas descrevem o primeiro impacto. Não foram validadas no cliente atual.<br><a href="https://gunbound.gg/pt/">Elenco oficial</a> · <a href="https://strategywiki.org/wiki/Gunbound/Mobiles">Delay e tipos</a> · <a href="https://caverna-gb.erotides.dev/calculadora">Força sem vento</a> · <a href="https://creedo.gbgl-hq.com/turtleguide/turtleguide9.php">Vento clássico</a></footer>
+<footer>Guia de treino · Alvos na mesma altura, sem obstáculos. As estimativas descrevem o primeiro impacto. A escala relativa Wide/Clássico foi comparada no cliente atual; a física dos disparos ainda precisa de validação.<br><a href="https://gunbound.gg/pt/">Elenco oficial</a> · <a href="https://strategywiki.org/wiki/Gunbound/Mobiles">Delay e tipos</a> · <a href="https://caverna-gb.erotides.dev/calculadora">Força sem vento</a> · <a href="https://creedo.gbgl-hq.com/turtleguide/turtleguide9.php">Vento clássico</a></footer>
 </main>
 <script>
 'use strict';
@@ -118,6 +128,35 @@ const scale={"Aduka":2.23601,"Armor":2.41677,"Bigfoot":2.64594,"Kalsiddon":2.308
 $('aim').onchange=render;
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const num=(el,fallback=0)=>el.value.trim()===''?fallback:Number(el.value);
+const screenWidth=1920, pixelsPerSD={wide:1440,classic:1920};
+let displayMode='wide';
+try{if(localStorage.getItem('gb-display-mode')==='classic')displayMode='classic'}catch(e){}
+const visibleToSD=pct=>pct*screenWidth/100/pixelsPerSD[displayMode];
+const fmt=(n,max=2,min=0)=>n.toLocaleString('pt-BR',{maximumFractionDigits:max,minimumFractionDigits:min});
+const visiblePercent=()=>clamp(num($('distance'),0),0,100);
+function updateDistanceReadout(){
+ const pct=visiblePercent(), sd=visibleToSD(pct), px=pct*screenWidth/100, wide=displayMode==='wide';
+ $('display-mode').value=$('guide-mode').value=displayMode;
+ if(document.activeElement!==$('pixels'))$('pixels').value=String(Math.round(px*100)/100);
+ $('mode-hint').textContent=wide?'75% da tela visível = 1 SD. Tela inteira = 1,333 SD.':'100% da tela visível = 1 SD.';
+ $('sd-result').textContent=fmt(sd,3,3)+' SD';
+ $('sd-details').textContent='· '+fmt(sd*100)+'% de 1 SD · '+fmt(sd*30)+' partes';
+ $('guide-ruler').style.setProperty('--sd-end',wide?'75%':'100%');
+ $('guide-scale').textContent=wide?'Área verde = 1 SD (75% da tela); a área cinza adicional representa ⅓ SD.':'Área verde = 1 SD (100% da tela).';
+ $('guide-example').textContent=wide?'Exemplo: a meia tela visível, informe 50% (960 px). A conversão resulta em 0,667 SD, ou 20 partes.':'Exemplo: a meia tela visível, informe 50% (960 px). A conversão resulta em 0,500 SD, ou 15 partes.';
+ $('guide-pixel-equation').textContent='Distância (SD) = ΔX ÷ '+pixelsPerSD[displayMode];
+ $('guide-percent-equation').textContent='Distância (% de 1 SD) = % visível '+(wide?'× 4/3':'× 1');
+}
+function chooseDisplayMode(mode){
+ displayMode=mode==='classic'?'classic':'wide';
+ try{localStorage.setItem('gb-display-mode',displayMode)}catch(e){}
+ render();
+}
+function setVisiblePercent(pct){
+ $('distance').value=String(Math.round(clamp(pct,0,100)*10000)/10000);
+ $('range').value=$('distance').value;
+ render();
+}
 let face=1,dir='none';
 function calculate(distance,wind,direction,facing,mobile){
  const base=90-distance*.3;
@@ -147,11 +186,13 @@ function calculate(distance,wind,direction,facing,mobile){
 function buttons(){
  document.querySelectorAll('[data-dir]').forEach(b=>{const active=b.dataset.dir===dir;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});
  document.querySelectorAll('[data-face]').forEach(b=>{const active=Number(b.dataset.face)===face;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});
- document.querySelectorAll('[data-dist]').forEach(b=>{const active=Math.abs(Number(b.dataset.dist)-num($('distance'),50))<.05;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});
+ document.querySelectorAll('[data-dist]').forEach(b=>{const active=Math.abs(Number(b.dataset.dist)-visiblePercent())<.05;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});
 }
 function render(){
- const d=clamp(num($('distance'),50),15,100),w=clamp(num($('wind')),0,30),m=$('mobile').value;
- const r=calculate(d,w,dir,face,m);
+ updateDistanceReadout();
+ const d=visibleToSD(visiblePercent())*100,w=clamp(num($('wind')),0,30),m=$('mobile').value;
+ // O modelo anterior foi limitado a 0,15–1 SD; não truncar a distância convertida.
+ const r=d<15-1e-8||d>100+1e-8?{angle:null,power:null,reason:'Conversão válida, mas fora da faixa da estimativa de tiro (0,15 a 1 SD).'}:calculate(clamp(d,15,100),w,dir,face,m);
  $('angle').textContent=r.angle===null?'—':Math.round(r.angle)+'°';
  $('power').textContent=r.power===null?'—':r.power.toFixed(2).replace('.',',');
  $('powerbar').style.width=r.power===null?'0%':clamp(r.power/4*100,0,100)+'%';
@@ -162,9 +203,15 @@ function render(){
  $('delay-table').replaceChildren(...rows);buttons();
 }
 function sync(input,range,min,max,fallback){input.addEventListener('input',()=>{range.value=clamp(num(input,fallback),min,max);render()});input.addEventListener('change',()=>{input.value=range.value;render()});range.addEventListener('input',()=>{input.value=range.value;render()})}
-sync($('distance'),$('range'),15,100,50);
+$('display-mode').onchange=()=>chooseDisplayMode($('display-mode').value);
+$('guide-mode').onchange=()=>chooseDisplayMode($('guide-mode').value);
+$('distance').oninput=()=>{$('range').value=visiblePercent();render()};
+$('distance').onchange=()=>setVisiblePercent(visiblePercent());
+$('range').oninput=()=>setVisiblePercent(num($('range')));
+$('pixels').oninput=()=>setVisiblePercent(clamp(num($('pixels')),0,screenWidth)*100/screenWidth);
+$('pixels').onchange=()=>{$('pixels').value=String(Math.round(visiblePercent()*screenWidth)/100);render()};
 sync($('wind'),$('windrange'),0,30,0);
-$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-dist]');if(b){$('distance').value=$('range').value=b.dataset.dist;render()}});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-dist]');if(b)setVisiblePercent(Number(b.dataset.dist))});
 $('side').addEventListener('click',e=>{const b=e.target.closest('[data-face]');if(b){face=Number(b.dataset.face);render()}});
 $('direction').addEventListener('click',e=>{const b=e.target.closest('[data-dir]');if(b){dir=b.dataset.dir;if(dir==='none')$('wind').value=$('windrange').value=0;render()}});
 function windStep(delta){$('wind').value=$('windrange').value=clamp(num($('wind'))+delta,0,30);render()}
